@@ -1,0 +1,31 @@
+# Synthetic biosensor manufacturing network (fictional company, no real data)
+period: {start: 2026-06-01, weeks: 26}
+seed: 2026
+shifts: {A: "06:00", B: "14:00", C: "22:00"}
+shift_minutes: 480
+break_minutes: 30
+
+site_a:
+  name: Site A (Ireland)
+  lines:
+    STRIP-1: {type: test_strip, ideal_rate_per_min: 1200, unit_cost_eur: 0.04, hvac_zone: Z1}
+    STRIP-2: {type: test_strip, ideal_rate_per_min: 1200, unit_cost_eur: 0.04, hvac_zone: Z2}
+    SENSOR-1: {type: sensor, ideal_rate_per_min: 40, unit_cost_eur: 6.50, hvac_zone: Z3}
+
+site_b:
+  name: Site B (United States)
+  lines:
+    STRIP-B1: {type: test_strip, ideal_rate_per_min: 1100, unit_cost_eur: 0.04}
+    STRIP-B2: {type: test_strip, ideal_rate_per_min: 1100, unit_cost_eur: 0.04}
+
+specs:   # lot-level critical quality attributes
+  coating_thickness_um: {target: 10.0, lsl: 8.5, usl: 11.5}
+  sensitivity_bias_pct: {target: 0.0, lsl: -4.0, usl: 4.0}
+  sensor_sensitivity_na_mm: {target: 2.0, lsl: 1.7, usl: 2.3}
+  ink_viscosity_cp: {target: 410, lsl: 350, usl: 470}   # supplier CoA spec
+
+events:  # what actually happened in the six months (the analyses must find these without being told)
+  - {week: 9,  line: STRIP-1,  what: dryer temperature sensor drift until recalibration in week 11}
+  - {week: 14, line: STRIP-1/2, what: second enzyme-ink supplier S2 approved and introduced}
+  - {week: 18, line: SENSOR-1, what: SMED changeover improvement project goes live}
+  - {week: 22, line: STRIP-2,  what: dehumidifier installed in HVAC zone Z2}

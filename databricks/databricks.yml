@@ -1,0 +1,32 @@
+# Databricks Asset Bundle: deploys the medallion notebook as a scheduled job (not deployed from this repo).
+#   databricks bundle validate && databricks bundle deploy -t dev && databricks bundle run ops_medallion -t dev
+bundle:
+  name: biosensor-ops-analytics
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+
+resources:
+  jobs:
+    ops_medallion:
+      name: biosensor-ops-medallion
+      schedule:
+        quartz_cron_expression: "0 30 5 * * ?"     # 05:30 daily, before the morning production meeting
+        timezone_id: Europe/Dublin
+      email_notifications:
+        on_failure: [engineering-data-analytics@example.com]
+      tasks:
+        - task_key: medallion
+          notebook_task:
+            notebook_path: ./medallion.py
+          job_cluster_key: small
+      job_clusters:
+        - job_cluster_key: small
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_D4ds_v5
+            num_workers: 1

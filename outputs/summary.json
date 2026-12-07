@@ -1,0 +1,56 @@
+{
+  "oee": {
+    "SENSOR-1": 0.7101,
+    "STRIP-1": 0.7473,
+    "STRIP-2": 0.756,
+    "STRIP-B1": 0.7452,
+    "STRIP-B2": 0.7435
+  },
+  "coating_signal_week": {
+    "STRIP-1": 14,
+    "STRIP-2": 14
+  },
+  "dryer_signal_week": 9,
+  "s2_odds_ratio": 5.49,
+  "recommended_viscosity_max_cp": 426.0,
+  "excess_scrap_eur": 131561,
+  "smed_median_before_after_min": [
+    44.3,
+    28.1
+  ],
+  "smed_capacity_hours_per_year": 310,
+  "dehumidifier_did_pts": -2.73,
+  "unlogged_stops": 31,
+  "supplier_otif": {
+    "S1": 0.629,
+    "S2": 0.967,
+    "S3": 0.4
+  },
+  "ink_total_cost_per_kg": {
+    "S1": 62.0,
+    "S2": 115.3
+  },
+  "ink_price_per_kg": {
+    "S1": 62.0,
+    "S2": 55.0,
+    "S3": 140.0
+  },
+  "safety_stock_days": {
+    "S1": 13.2,
+    "S2": 3.0,
+    "S3": 13.0
+  },
+  "excess_inventory_eur": 33316,
+  "rollout_go_decision": false,
+  "rollout_adoption_by_function": {
+    "Engineering": 1.0,
+    "Operations": 1.0,
+    "Quality": 0.67,
+    "Supply Chain": 0.88,
+    "Technical Services": 1.0
+  },
+  "spark_pipeline": {
+    "unbooked_stops": 31,
+    "unbooked_minutes": 326
+  }
+}

@@ -1,0 +1,49 @@
+# Network metric dictionary: one definition per KPI, used by every site.
+# Each metric: definition, formula, grain, unit, target, owner.
+version: 1.0
+effective: 2026-12-01
+
+time_model:            # standard OEE time model (all sites)
+  scheduled_time: shift length
+  planned_stops: [BRK, PM]          # excluded from planned production time
+  planned_production_time: scheduled_time - planned_stops
+  downtime: every other stop, including changeovers (CO) and quality holds
+  run_time: planned_production_time - downtime
+
+metrics:
+  availability: {formula: run_time / planned_production_time, grain: line-shift, unit: "%", target: 0.85, owner: Operations}
+  performance:  {formula: (total_count / ideal_rate_per_min) / run_time, grain: line-shift, unit: "%", target: 0.92, owner: Engineering}
+  quality:      {formula: first_pass_good / total_count, grain: line-shift, unit: "%", target: 0.985, owner: Quality}
+  oee:          {formula: availability * performance * quality, grain: line-shift (time-weighted when rolled up), unit: "%", target: 0.72, owner: Site leadership}
+  first_pass_yield: {formula: first_pass_good / total_count, note: rework does not count as first pass, unit: "%", owner: Quality}
+  final_yield:  {formula: (first_pass_good + reworked_good) / total_count, unit: "%", owner: Quality}
+  scrap_rate:   {formula: scrap_count / total_count, unit: "%", owner: Quality}
+  scrap_cost:   {formula: scrap_count * unit_cost_eur, unit: EUR, owner: Finance}
+  mtbf_min:     {formula: run_time / count of equipment-failure stops, unit: minutes, owner: Engineering}
+  mttr_min:     {formula: equipment-failure downtime / count of equipment-failure stops, unit: minutes, owner: Engineering}
+  changeover_min: {formula: median duration of CO stops, unit: minutes, owner: Operations}
+  ncr_open_age_days: {formula: report date - NCR opened date for open NCRs, unit: days, target: "< 30", owner: Quality}
+  cpk:          {formula: "min(USL - mean, mean - LSL) / (3 * sigma_within)", note: sigma_within = MR-bar / 1.128, target: ">= 1.33", owner: Engineering}
+
+rollup_rule: >
+  OEE, availability and performance are rolled up by summing the underlying times and counts and
+  recomputing the ratio, never by averaging shift-level percentages.
+
+reason_taxonomy:       # standard codes; site-specific codes map onto these
+  standard: [BRK, PM, CO, WEB, JAM, DRY, VIS, MAT, QAH, OPR, OTH]
+  site_b_map:
+    PLN-BRK: BRK
+    PLN-PM: PM
+    CHG-OVR: CO
+    MECH-01: WEB
+    MECH-02: JAM
+    ELEC-03: DRY
+    MAT-04: MAT
+    QA-05: QAH
+    LAB-06: OPR
+    MISC-99: OTH
+
+site_b_differences:    # found while onboarding Site B to the network standard
+  - Reported OEE uses the full shift as the time base, so breaks and PM count as losses
+  - Good output is reported in boxes of 50; partial boxes are not counted
+  - Downtime reported in hours per shift, not as timestamped events

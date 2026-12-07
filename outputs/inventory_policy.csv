@@ -1,0 +1,4 @@
+supplier,material,avg_daily_use_kg,lead_time_mean_days,lead_time_sd_days,safety_stock_kg,safety_stock_days,reorder_point_kg,share_of_ss_from_lead_time_variability
+S1,enzyme ink,47.252,15.471,6.397,621.505,13.153,1683.33,0.998
+S2,enzyme ink,47.154,9.233,1.431,141.517,3.001,906.981,0.959
+S3,sensor filament,4.303,23.95,6.3,55.905,12.993,189.069,0.992

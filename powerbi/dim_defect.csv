@@ -1,0 +1,8 @@
+defect_code,description,line_type
+COAT,Coating thickness / void defect,test_strip
+SLIT,Slitting edge defect,test_strip
+PRNT,Print misregistration,test_strip
+CONT,Particulate contamination,test_strip
+VREJ,Vision reject,sensor
+ADHS,Adhesive defect,sensor
+NEED,Filament / needle misalignment,sensor

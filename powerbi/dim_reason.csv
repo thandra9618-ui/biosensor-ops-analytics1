@@ -1,0 +1,12 @@
+reason_code,description,category,is_planned
+BRK,Scheduled break,Planned stop,True
+PM,Planned preventive maintenance,Planned stop,True
+CO,Product changeover,Changeover,False
+WEB,Web break,Equipment failure,False
+JAM,Coater / feeder jam,Equipment failure,False
+DRY,Dryer temperature alarm,Equipment failure,False
+VIS,Vision system fault,Equipment failure,False
+MAT,Material shortage,Material / supply,False
+QAH,Quality hold awaiting release,Quality,False
+OPR,Operator unavailable,Labour,False
+OTH,Other / unspecified,Other,False

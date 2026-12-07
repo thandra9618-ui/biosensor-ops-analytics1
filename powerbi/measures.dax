@@ -1,0 +1,32 @@
+// Measures for the Power BI model built from powerbi/*.csv
+// Relationships: fact_shift[line] -> dim_line[line]; fact_shift[date] -> dim_date[date];
+//                fact_downtime[reason_code] -> dim_reason[reason_code]; fact_defect[lot_id] -> fact_shift[lot_id]
+// Rule from the metric dictionary: sum the times and counts first, then divide. Never average percentages.
+
+Planned Production Min = SUMX ( fact_shift, fact_shift[scheduled_min] - fact_shift[planned_stop_min] )
+Run Min               = SUM ( fact_shift[run_min] )
+Ideal Min             = SUMX ( fact_shift, DIVIDE ( fact_shift[total_count], fact_shift[ideal_rate_per_min] ) )
+Total Count           = SUM ( fact_shift[total_count] )
+First Pass Good       = SUM ( fact_shift[first_pass_good] )
+
+Availability = DIVIDE ( [Run Min], [Planned Production Min] )
+Performance  = DIVIDE ( [Ideal Min], [Run Min] )
+Quality      = DIVIDE ( [First Pass Good], [Total Count] )
+OEE          = [Availability] * [Performance] * [Quality]
+OEE vs Target = [OEE] - 0.72
+
+Final Yield  = DIVIDE ( [First Pass Good] + SUM ( fact_shift[reworked_good] ), [Total Count] )
+Scrap Rate   = DIVIDE ( SUM ( fact_shift[scrap_count] ), [Total Count] )
+Scrap Cost EUR = SUMX ( fact_shift, fact_shift[scrap_count] * RELATED ( dim_line[unit_cost_eur] ) )
+
+Failure Stops = CALCULATE ( COUNTROWS ( fact_downtime ), dim_reason[category] = "Equipment failure" )
+Failure Min   = CALCULATE ( SUM ( fact_downtime[duration_min] ), dim_reason[category] = "Equipment failure" )
+MTBF Min      = DIVIDE ( [Run Min], [Failure Stops] )
+MTTR Min      = DIVIDE ( [Failure Min], [Failure Stops] )
+
+OEE 4wk Rolling =
+VAR LastDate = MAX ( dim_date[date] )
+RETURN CALCULATE ( [OEE], DATESINPERIOD ( dim_date[date], LastDate, -28, DAY ) )
+
+Coating Defect PPM =
+DIVIDE ( CALCULATE ( SUM ( fact_defect[qty] ), fact_defect[defect_code] = "COAT" ), [Total Count] ) * 1000000

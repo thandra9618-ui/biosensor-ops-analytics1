@@ -1,0 +1,6 @@
+site,line,type,ideal_rate_per_min,unit_cost_eur,hvac_zone
+A,STRIP-1,test_strip,1200,0.04,Z1
+A,STRIP-2,test_strip,1200,0.04,Z2
+A,SENSOR-1,sensor,40,6.5,Z3
+B,STRIP-B1,test_strip,1100,0.04,
+B,STRIP-B2,test_strip,1100,0.04,

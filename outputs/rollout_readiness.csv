@@ -1,0 +1,5 @@
+criterion,met,evidence
+Every function at >= 80% of target users for 4 weeks,False,"Engineering 100%, Operations 100%, Quality 67%, Supply Chain 88%, Technical Services 100%"
+No open P1 data issues,True,0 open P1
+Local requirements resolved or in the global backlog with a date,True,2 open: CR-05 In global backlog (Q1); CR-08 In build (week 18)
+KPI parity: platform OEE = site report OEE (same definition),True,metric dictionary + tests/test_kpis.py and tests/test_spark.py
